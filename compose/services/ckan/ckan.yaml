@@ -1,7 +1,7 @@
 ---
 services:
   ckan:
-    image: ckan:2.11.5
+    image: ckan:2.12-gztr
     build:
       context: ../images/ckan/2.11
       dockerfile: gztr.Dockerfile
@@ -16,8 +16,12 @@ services:
       solr:
         condition: service_healthy
         restart: true
+    # Map the container's port 5000 to a random available port on the host
     ports:
-      - "0.0.0.0:${CKAN_PORT}:5000"
+      - "5000"
+    # For serial or manual tests, map the container's port 5000 to host port 5000
+    # ports:
+    #   - "0.0.0.0:${CKAN_PORT}:5000"
     env_file:
       - ${PWD}/config/db/.env
       - ${PWD}/config/ckan/.env

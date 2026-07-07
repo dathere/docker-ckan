@@ -8,11 +8,11 @@ ARG BASE_IMAGE=python:3.10.18-alpine
 FROM ${BASE_IMAGE} AS ckanbuild
 
 # Used by Github Actions to tag the image with
-ENV IMAGE_TAG="2.11.5"
+ENV IMAGE_TAG="v2.12"
 
 # Set CKAN version to build
 ENV GIT_URL="https://github.com/ckan/ckan.git"
-ENV GIT_BRANCH="ckan-${IMAGE_TAG}"
+ENV GIT_BRANCH="dev-${IMAGE_TAG}"
 
 # Set src dirs
 ENV SRC_DIR="/app/src"
@@ -162,8 +162,13 @@ RUN uv pip sync --system requirements.txt && \
     ckan config-tool ${APP_DIR}/production.ini "beaker.session.secret = " && \
     # Configure plugins
     ckan config-tool ${APP_DIR}/production.ini "ckan.plugins = ${CKAN__PLUGINS}" && \
+    # ckanext-gztr config
+    ckan config-tool ${APP_DIR}/production.ini "ckan.search.solr_allowed_query_parsers = field" && \
     ckan config-tool ${APP_DIR}/production.ini "scheming.presets = ckanext.scheming:presets.json ckanext.gztr:schemas/presets.yaml" && \
     ckan config-tool ${APP_DIR}/production.ini "scheming.dataset_schemas = ckanext.gztr:schemas/dataset.yaml" && \
+    ckan config-tool ${APP_DIR}/production.ini "ckan.files.storage.gztr.type = ckan:fs" && \
+    ckan config-tool ${APP_DIR}/production.ini "ckan.files.storage.gztr.path = /app/data/gztr" && \
+    ckan config-tool ${APP_DIR}/production.ini "ckan.files.storage.gztr.initialize = true" && \
     # Create the data directory
     mkdir ${DATA_DIR} && \
     # Webassets can't be loaded from env variables at runtime, it needs to be in the config so that it is created
