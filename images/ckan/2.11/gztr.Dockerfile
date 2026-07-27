@@ -169,6 +169,7 @@ RUN uv pip sync --system requirements.txt && \
     ckan config-tool ${APP_DIR}/production.ini "ckan.files.storage.gztr.type = ckan:fs" && \
     ckan config-tool ${APP_DIR}/production.ini "ckan.files.storage.gztr.path = /app/data/gztr" && \
     ckan config-tool ${APP_DIR}/production.ini "ckan.files.storage.gztr.initialize = true" && \
+    ckan config-tool ${APP_DIR}/production.ini "ckan.files.storage.gztr.public = true" && \
     # Create the data directory
     mkdir ${DATA_DIR} && \
     # Webassets can't be loaded from env variables at runtime, it needs to be in the config so that it is created

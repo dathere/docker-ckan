@@ -8,7 +8,7 @@ RUN echo ${CKAN_BRANCH} | sed 's/\-xloader//g' > /tmp/version
 ENV SOLR_CONFIG_DIR="/opt/solr/server/solr/configsets"
 ENV SOLR_SCHEMA_FILE="$SOLR_CONFIG_DIR/ckan/conf/managed-schema"
 
-ARG JTS_VERSION="1.19.0"
+ARG JTS_VERSION="1.20.0"
 ARG JTS_JAR_FILE="/opt/solr/server/solr-webapp/webapp/WEB-INF/lib/jts-core-$JTS_VERSION.jar"
 
 USER root

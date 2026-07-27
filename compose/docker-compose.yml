@@ -7,21 +7,21 @@ include:
       - config/ckan/.env
       - config/.global-env
     project_directory: .
-  - path: services/ckan-workers/ckan-worker-default.yaml
-    env_file:
-      - config/ckan/.env
-      - config/.global-env
-    project_directory: .
-  - path: services/ckan-workers/ckan-worker-bulk.yaml
-    env_file:
-      - config/ckan/.env
-      - config/.global-env
-    project_directory: .
-  - path: services/ckan-workers/ckan-worker-priority.yaml
-    env_file:
-      - config/ckan/.env
-      - config/.global-env
-    project_directory: .
+  # - path: services/ckan-workers/ckan-worker-default.yaml
+  #   env_file:
+  #     - config/ckan/.env
+  #     - config/.global-env
+  #   project_directory: .
+  # - path: services/ckan-workers/ckan-worker-bulk.yaml
+  #   env_file:
+  #     - config/ckan/.env
+  #     - config/.global-env
+  #   project_directory: .
+  # - path: services/ckan-workers/ckan-worker-priority.yaml
+  #   env_file:
+  #     - config/ckan/.env
+  #     - config/.global-env
+  #   project_directory: .
   - path: services/db/db.yaml
     env_file:
       - config/db/.env
